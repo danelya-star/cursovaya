@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bookkz-system
+    runtime: node
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        placeholder: "Your MongoDB Atlas URI (e.g. mongodb+srv://...)"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
